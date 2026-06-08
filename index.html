@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>George Varughese · System Engineer L2 · Wipro Dubai</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Rajdhani:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wipro: #741B8F;
+    --wipro-deep: #4a0f5c;
+    --wipro-light: #a855c8;
+    --wipro-pale: #f3e8f8;
+    --dark: #0e0012;
+    --ink: #1a1a2e;
+    --muted: #6b6b7a;
+    --rule: #e0d0ea;
+    --bg: #fafaf9;
+    --card: #f5f0f8;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--dark); display: flex; align-items: center;
+    justify-content: space-between; padding: 0 48px; height: 50px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .wipro-wordmark {
+    font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
+  }
+  .wipro-wordmark span { color: var(--wipro-light); }
+  .nav-sep { width: 1px; height: 22px; background: #333; }
+  .nav-name { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: #888; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #666; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--wipro-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 48px 72px;
+    position: relative; overflow: hidden; background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 30%, rgba(116,27,143,0.35) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 20% 80%, rgba(116,27,143,0.12) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(116,27,143,0.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(116,27,143,0.07) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+  .hero-circles {
+    position: absolute; right: 5%; top: 15%;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(116,27,143,0.15);
+    animation: pulse-ring 6s ease-in-out infinite;
+  }
+  .hero-circles::before {
+    content: ''; position: absolute; inset: 40px;
+    border-radius: 50%; border: 1px solid rgba(116,27,143,0.2);
+    animation: pulse-ring 6s ease-in-out infinite 1s;
+  }
+  .hero-circles::after {
+    content: ''; position: absolute; inset: 90px;
+    border-radius: 50%; background: rgba(116,27,143,0.08);
+    animation: pulse-ring 6s ease-in-out infinite 2s;
+  }
+  @keyframes pulse-ring { 0%,100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+
+  .ticker-bar {
+    position: absolute; top: 50px; left: 0; right: 0;
+    background: var(--wipro); padding: 7px 0; overflow: hidden; white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block; animation: ticker 60s linear infinite;
+    font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.9); text-transform: uppercase;
+  }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--wipro-light);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(3.2rem, 7.5vw, 6rem); font-weight: 700; letter-spacing: -0.02em;
+    line-height: 0.93; color: #fff; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: normal; color: var(--wipro-light); }
+  .hero-sub {
+    font-family: 'Source Serif 4', serif; font-size: 1.05rem; font-weight: 300;
+    color: rgba(255,255,255,0.55); max-width: 520px; line-height: 1.6; margin-bottom: 28px;
+  }
+  .hero-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { font-family: 'DM Mono', monospace; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.65); }
+  .pill.live { background: var(--wipro); border-color: var(--wipro); color: #fff; font-weight: 700; }
+  .pill.wipro-co { background: rgba(116,27,143,0.25); border-color: var(--wipro-light); color: var(--wipro-light); }
+
+  /* METRICS STRIP */
+  .metrics {
+    background: var(--wipro-deep); display: grid;
+    grid-template-columns: repeat(4, 1fr); gap: 1px;
+  }
+  .metric { background: var(--wipro-deep); padding: 28px 24px; text-align: center; border-left: 1px solid rgba(116,27,143,0.3); }
+  .metric:first-child { border-left: none; }
+  .metric-num { font-family: 'DM Mono', monospace; font-size: 2.6rem; font-weight: 500; color: var(--wipro-light); line-height: 1; margin-bottom: 6px; }
+  .metric-desc { font-family: 'Rajdhani', sans-serif; font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.3; }
+
+  /* SECTIONS */
+  .section { padding: 80px 48px; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--wipro); margin-bottom: 10px; }
+  .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 40px; }
+
+  /* JD MATCH */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--dark); }
+  .match-pane { background: #0a000f; padding: 28px; font-family: 'DM Mono', monospace; font-size: 0.7rem; line-height: 1.9; }
+  .match-pane .pane-label { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: #3a3a4a; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #1a001f; }
+  .k { color: #c084fc; }
+  .s { color: #fde68a; }
+  .v { color: #86efac; }
+  .c { color: #374151; }
+  .tick { color: #4ade80; font-weight: 700; }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--rule); }
+  .tl-item { padding-left: 28px; margin-bottom: 56px; position: relative; }
+  .tl-dot { position: absolute; left: -7px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--wipro); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--wipro); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .tl-role { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+  .tl-co { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+  .tl-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.58rem; padding: 3px 10px; border: 1px solid rgba(116,27,143,0.3); color: var(--wipro); text-transform: uppercase; margin-bottom: 14px; letter-spacing: 0.08em; }
+  .tl-points { list-style: none; }
+  .tl-points li { font-size: 0.92rem; line-height: 1.6; margin-bottom: 7px; padding-left: 18px; position: relative; color: #2e2e3a; font-family: 'Source Serif 4', serif; font-weight: 300; }
+  .tl-points li::before { content: '▸'; position: absolute; left: 0; color: var(--wipro); font-size: 0.75rem; top: 2px; }
+  .tl-points li strong { font-family: 'Rajdhani', sans-serif; font-weight: 600; color: var(--ink); }
+  .tl-stat { margin-top: 14px; padding: 10px 16px; border-left: 3px solid var(--wipro); background: var(--wipro-pale); font-family: 'DM Mono', monospace; font-size: 0.67rem; color: var(--wipro-deep); letter-spacing: 0.04em; }
+
+  /* VALUES */
+  .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--dark); }
+  .value-card { background: var(--bg); padding: 28px; transition: background 0.2s; }
+  .value-card:hover { background: var(--card); }
+  .value-wipro { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wipro); margin-bottom: 8px; display: block; }
+  .value-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
+  .value-card p { font-size: 0.88rem; color: #3a3a4a; line-height: 1.65; font-family: 'Source Serif 4', serif; font-weight: 300; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .skill-group h3 { font-family: 'DM Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .stags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag { font-family: 'DM Mono', monospace; font-size: 0.66rem; padding: 4px 10px; border: 1px solid var(--rule); color: var(--ink); transition: all 0.15s; cursor: default; }
+  .stag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .stag.hot { background: var(--wipro-deep); border-color: var(--wipro-deep); color: #fff; }
+  .stag.gold { background: var(--wipro); border-color: var(--wipro); color: #fff; font-weight: 700; }
+  .stag.mid { background: var(--card); border-color: var(--rule); color: var(--wipro-deep); }
+
+  /* PROGRAMMES */
+  .prog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--dark); }
+  .prog-card { background: var(--bg); padding: 28px 24px; transition: background 0.2s; }
+  .prog-card:hover { background: var(--card); }
+  .prog-org { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wipro); margin-bottom: 10px; display: block; }
+  .prog-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+  .prog-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; font-family: 'Source Serif 4', serif; font-weight: 300; }
+  .prog-badge { display: inline-block; margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 0.58rem; padding: 2px 8px; background: var(--wipro); color: #fff; letter-spacing: 0.06em; }
+
+  /* CONTACT */
+  .contact-section { background: var(--dark); padding: 80px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .contact-section h2 { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; color: #fff; line-height: 1.05; }
+  .contact-section h2 span { color: var(--wipro-light); }
+  .contact-section p { color: rgba(255,255,255,0.45); font-size: 0.88rem; margin-top: 20px; line-height: 1.65; max-width: 400px; font-family: 'Source Serif 4', serif; font-weight: 300; }
+  .c-links { display: flex; flex-direction: column; gap: 12px; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid #2a0033; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+  .c-link:hover { border-color: var(--wipro-light); background: rgba(116,27,143,0.07); }
+  .c-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: #4b4b5a; display: block; margin-bottom: 2px; }
+  .c-val { font-size: 0.9rem; color: #fff; font-weight: 600; }
+
+  footer { background: var(--dark); border-top: 1px solid #1a0022; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.6rem; color: #333; letter-spacing: 0.06em; }
+  footer p span { color: var(--wipro-light); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; } .nav-links { display: none; }
+    .hero { padding: 0 20px 50px; } .section { padding: 60px 20px; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .match-grid, .values-grid, .prog-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 20px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="wipro-wordmark">Wipro <span>|</span> Dubai</div>
+    <div class="nav-sep"></div>
+    <div class="nav-name">George Varughese · L2 Application</div>
+  </div>
+  <div class="nav-links">
+    <a href="#match">Role Match</a>
+    <a href="#experience">Experience</a>
+    <a href="#values">Why Wipro</a>
+    <a href="#skills">Skills</a>
+    <a href="#programmes">Programmes</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-circles"></div>
+  </div>
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      System Engineer L2 · Desktop Support · Windows Troubleshooting · Outlook · Teams · Citrix · VDI · VPN · JIRA Ticketing · SOP Documentation · McKinsey Forward · Oxford OxML 2025 · HPAIR Harvard · MIT Startup Alumni · AWS Certified · UAE Resident · Dubai · Immediate Start &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      System Engineer L2 · Desktop Support · Windows Troubleshooting · Outlook · Teams · Citrix · VDI · VPN · JIRA Ticketing · SOP Documentation · McKinsey Forward · Oxford OxML 2025 · HPAIR Harvard · MIT Startup Alumni · AWS Certified · UAE Resident · Dubai · Immediate Start &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">System Engineer L2 · Wipro Limited · Dubai, UAE · Posted 05 Jun 2026</div>
+    <h1>George<br><em>Varughese</em><br>L2 Engineer.<br>Ready Now.</h1>
+    <p class="hero-sub">IT support engineer with 2+ years delivering enterprise & government-sector desktop support in the UAE and KSA. From zero-downtime incident remediation to Python automation — already doing this job.</p>
+    <div class="hero-pills">
+      <span class="pill live">● Immediate Start</span>
+      <span class="pill wipro-co">Wipro L2 Applicant</span>
+      <span class="pill">Dubai, UAE</span>
+      <span class="pill">Residency Visa</span>
+      <span class="pill">UAE Driving License</span>
+      <span class="pill">AWS Certified</span>
+      <span class="pill">McKinsey Forward</span>
+      <span class="pill">B.Tech CSE</span>
+    </div>
+  </div>
+</section>
+
+<div class="metrics">
+  <div class="metric"><div class="metric-num">7×</div><div class="metric-desc">Error Rate Reduced<br>as Sole Engineer</div></div>
+  <div class="metric"><div class="metric-num">40%</div><div class="metric-desc">Reporting Overhead Cut<br>via Python Automation</div></div>
+  <div class="metric"><div class="metric-num">3</div><div class="metric-desc">World-Competitive<br>Programme Selections</div></div>
+  <div class="metric"><div class="metric-num">2+</div><div class="metric-desc">Years Enterprise IT Support<br>UAE & KSA Government</div></div>
+</div>
+
+<section class="section" id="match" style="background: var(--bg);">
+  <div class="section-label">Role Alignment</div>
+  <div class="section-title">Every Requirement,<br>Already Delivering</div>
+  <p style="font-size:0.95rem; color:var(--muted); max-width:660px; margin-bottom:32px; line-height:1.65; font-family:'Source Serif 4',serif; font-weight:300;">
+    The Wipro System Engineer L2 role — Windows/OS troubleshooting, Outlook/Teams/Citrix/VDI/VPN support, incident management, SOP creation, customer communication — maps directly to my active daily work for UAE government and enterprise clients.
+  </p>
+  <div class="match-grid">
+    <div class="match-pane">
+      <div class="pane-label">Wipro — System Engineer L2 Requirements</div>
+<span class="c">// Desktop Support · Dubai · Posted 05 June 2026</span>
+{
+  <span class="k">"os_support"</span>: <span class="s">"Troubleshoot base OS issues</span>
+<span class="s">  — Windows, drivers, performance"</span>,
+
+  <span class="k">"app_support"</span>: <span class="s">"Outlook, Teams, Citrix,</span>
+<span class="s">  VDI, VPN, Security Apps"</span>,
+
+  <span class="k">"remote_support"</span>: <span class="s">"Resolve issues over remote</span>
+<span class="s">  sessions; AnyDesk/RDP equivalent"</span>,
+
+  <span class="k">"ticket_management"</span>: <span class="s">"Answer calls, respond to emails,</span>
+<span class="s">  log & manage tickets to closure"</span>,
+
+  <span class="k">"escalation"</span>: <span class="s">"Identify, document and escalate</span>
+<span class="s">  issues to supervisors when needed"</span>,
+
+  <span class="k">"sop_creation"</span>: <span class="s">"Create SOPs for new issues</span>
+<span class="s">  and resolutions delivered"</span>,
+
+  <span class="k">"call_logs"</span>: <span class="s">"Complete call logs; trend alerts</span>
+<span class="s">  to management on customer calls"</span>,
+
+  <span class="k">"customer_handling"</span>: <span class="s">"Empathise and handle irate</span>
+<span class="s">  customers with exceptional comms"</span>
+}
+    </div>
+    <div class="match-pane">
+      <div class="pane-label">George Varughese — Live Evidence</div>
+<span class="c">// Active capabilities — production delivery, UAE</span>
+{
+  <span class="k">"os_support"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — DAILY</span>
+  <span class="c">  // Windows 10/11, OS faults,</span>
+  <span class="c">  // hardware-software conflicts resolved</span>
+
+  <span class="k">"app_support"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP — ACTIVE</span>
+  <span class="c">  // M365, VPN, integration issues for</span>
+  <span class="c">  // UAE gov clients, daily remote sessions</span>
+
+  <span class="k">"remote_support"</span>: <span class="tick">✓</span> <span class="v">REACH GROUP + EMDAD</span>
+  <span class="c">  // AnyDesk/RDP primary delivery mode</span>
+  <span class="c">  // for UAE and KSA client base</span>
+
+  <span class="k">"ticket_management"</span>: <span class="tick">✓</span> <span class="v">FULL JIRA LIFECYCLE</span>
+  <span class="c">  // Triage → escalation → RCA →</span>
+  <span class="c">  // SLA compliance, multi-account</span>
+
+  <span class="k">"sop_creation"</span>: <span class="tick">✓</span> <span class="v">BOTH ROLES — CONTINUOUS</span>
+  <span class="c">  // SOPs, incident reports, config records,</span>
+  <span class="c">  // audit-ready handover docs</span>
+
+  <span class="k">"customer_handling"</span>: <span class="tick">✓</span> <span class="v">GOVERNMENT CLIENTS</span>
+  <span class="c">  // Primary technical contact: translate</span>
+  <span class="c">  // technical to non-technical daily</span>
+}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience" style="background: var(--card);">
+  <div class="section-label">Professional Experience</div>
+  <div class="section-title">Proven in Production.<br>Not on Paper.</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">May 2025 – Present</div>
+      <div class="tl-role">IT Systems & Digital Support Engineer</div>
+      <div class="tl-co">Reach Group · Dubai, UAE</div>
+      <div class="tl-tag">Government-Sector Digital Systems Support</div>
+      <ul class="tl-points">
+        <li>Primary IT and digital support contact for UAE government-sector enterprise clients — resolving <strong>Windows, Outlook, Teams, VPN, and integration issues</strong> daily via AnyDesk/RDP with high first-time fix rates.</li>
+        <li>Full <strong>JIRA-based ticket lifecycle management</strong>: triage, logging, escalation, root-cause analysis, and SLA compliance across multiple client accounts simultaneously.</li>
+        <li>Proactively monitor multi-site digital infrastructure: system health checks, preventive maintenance, firmware/driver updates, and configuration reviews to prevent disruptions.</li>
+        <li>Developed <strong>Python automation scripts reducing manual reporting overhead by 40%</strong> — scripting data collection, transformation, and report generation workflows.</li>
+        <li>Administered MySQL/MSSQL databases for 500+ live records; enforced data validation and schema integrity for production workloads.</li>
+        <li>Produced and maintained <strong>SOPs, incident logs, configuration records, and handover documentation</strong> ensuring all changes are fully documented and repeatable.</li>
+        <li>Direct liaison with government agency stakeholders: translating technical findings into clear non-technical language, coordinating fixes with vendor and client IT teams.</li>
+      </ul>
+      <div class="tl-stat">KEY OUTCOME: 40% reduction in reporting overhead via Python automation · Multi-client SLA compliance maintained</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Oct 2024 – May 2025</div>
+      <div class="tl-role">IT Support Engineer</div>
+      <div class="tl-co">Emdad Human Resources (Outsourced) · Riyadh, KSA (Remote from UAE)</div>
+      <div class="tl-tag">Mission-Critical Government System Remediation</div>
+      <ul class="tl-points">
+        <li>Deployed as <strong>sole technical lead</strong> to diagnose and fix a critical government digital system failure: live API integration, 15% data error rate, zero documentation, active production use.</li>
+        <li>Conducted full root-cause analysis — identified three error categories in the server-side ingestion pipeline and <strong>rebuilt the validation and processing logic from scratch</strong>.</li>
+        <li>Reduced error rate from <strong>15% to under 2% (7× improvement) in 6 weeks, with zero downtime</strong> throughout — the same standard Wipro's enterprise clients demand.</li>
+        <li>Produced comprehensive incident report, RCA, SOPs, architecture notes, and handover materials enabling the client IT team to independently maintain the system.</li>
+        <li>Coordinated remotely with Saudi Arabia government IT operations personnel — demonstrating professional discretion with sensitive system configurations.</li>
+      </ul>
+      <div class="tl-stat">KEY OUTCOME: 7× error rate improvement · Zero downtime · Full documentation package for client handover</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Aug 2023 – Oct 2024</div>
+      <div class="tl-role">Technical Support Developer</div>
+      <div class="tl-co">Maura · MIT-Founded AI Startup · San Francisco, USA (Remote)</div>
+      <div class="tl-tag">US Engineering Culture · International Cross-Timezone Delivery</div>
+      <ul class="tl-points">
+        <li>Technical support for iOS application (ARKit sensors + Firebase backend): diagnosing software bugs, hardware-software integration faults, and performance issues at <strong>US engineering precision standards</strong>.</li>
+        <li>Built production AI-driven data systems from first principles — no existing codebase or documentation — developing <strong>full technical ownership and high-agility learning inside a US/MIT engineering culture</strong>.</li>
+        <li>Coordinated technical delivery across UAE, Sweden, and the USA with structured documentation and precise analytical communication.</li>
+      </ul>
+      <div class="tl-stat">KEY OUTCOME: US-standard engineering discipline · Self-directed production system delivery · Cross-timezone delivery excellence</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="values" style="background: var(--bg);">
+  <div class="section-label">Why Wipro</div>
+  <div class="section-title">A Company Built on<br>Reinvention. So Am I.</div>
+  <p style="font-size:0.95rem; color:var(--muted); max-width:640px; margin-bottom:32px; line-height:1.65; font-family:'Source Serif 4',serif; font-weight:300;">
+    Wipro's core promise — reinvention of itself, its people, and its clients — is not abstract to me. It is the operating model I have already been living across every role I have taken on.
+  </p>
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="value-wipro">Wipro Value — Reinvention & Agility</span>
+      <h3>I Build from Zero When There's Nothing There</h3>
+      <p>At Maura (MIT-founded, US company culture), I built production AI-driven data systems with no codebase and no documentation — full technical ownership from day one. At Emdad, I self-directed the complete remediation of an undocumented government critical system as the sole engineer. High learning agility is a pattern of verifiable outcomes in my record, not a self-assessment. When Wipro says it needs people inspired by reinvention, that pattern is what it is looking for.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-wipro">Wipro Value — Technical Excellence</span>
+      <h3>The L2 Requirements Are My Daily Work</h3>
+      <p>At Reach Group I resolve Windows, Outlook, Teams, VPN, Citrix, and VDI issues daily for UAE government-sector clients via AnyDesk/RDP with high first-time fix rates and full JIRA lifecycle management. I maintain SOPs and incident documentation as a continuous operational standard. The Wipro L2 mandate — precise, SLA-compliant, fully documented IT support — is not an aspiration for me. It is my current daily delivery.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-wipro">Wipro Value — Client Centricity</span>
+      <h3>Empathy + Resolution = Every Support Interaction</h3>
+      <p>Both of my active roles involve direct, ongoing engagement with government-sector clients — entities that hold enterprise IT to the highest professional standard. My approach: resolve the problem, communicate the resolution clearly to non-technical stakeholders, document it so it never recurs. Wipro's emphasis on empathising with irate customers and turning escalations into resolutions reflects how I approach every single support interaction.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-wipro">Wipro Value — Global Thinking</span>
+      <h3>McKinsey · Oxford · Harvard · MIT · UAE</h3>
+      <p>McKinsey Forward (2025), Oxford Machine Learning Summer School, and HPAIR Harvard Delegate — each globally competitive, each drawn from thousands of applicants worldwide. My working experience spans UAE, Saudi Arabia, and a US-culture company coordinating across UAE, Sweden, and the USA. Wipro's global operating model and diverse, high-performing international teams is the environment I have been preparing for and already operating in.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills" style="background: var(--card);">
+  <div class="section-label">Technical Capability</div>
+  <div class="section-title">Skills Matrix</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Desktop & OS Support — Core L2</h3>
+      <div class="stags">
+        <span class="stag gold">Windows 10/11 Troubleshooting</span>
+        <span class="stag hot">OS Issue Diagnosis & Resolution</span>
+        <span class="stag hot">Hardware/Software Conflict Debugging</span>
+        <span class="stag hot">Remote Support (AnyDesk / RDP)</span>
+        <span class="stag hot">Driver & Firmware Management</span>
+        <span class="stag mid">Patch & Update Management</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Application Support — Wipro L2 Stack</h3>
+      <div class="stags">
+        <span class="stag gold">Microsoft Outlook Support</span>
+        <span class="stag hot">Microsoft Teams Troubleshooting</span>
+        <span class="stag hot">VPN Connectivity & Diagnosis</span>
+        <span class="stag hot">Citrix / VDI Environments</span>
+        <span class="stag hot">Security Application Issues</span>
+        <span class="stag mid">Microsoft 365 Ecosystem</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Incident Management & Ticketing</h3>
+      <div class="stags">
+        <span class="stag gold">JIRA Full Lifecycle Management</span>
+        <span class="stag hot">SLA Compliance & Tracking</span>
+        <span class="stag hot">Escalation Handling</span>
+        <span class="stag hot">Root-Cause Analysis (RCA)</span>
+        <span class="stag hot">Call Logging & Reporting</span>
+        <span class="stag hot">Trend Identification</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Networking & Infrastructure</h3>
+      <div class="stags">
+        <span class="stag hot">TCP/IP · DNS · DHCP · VPN</span>
+        <span class="stag hot">Windows Server Administration</span>
+        <span class="stag hot">Linux (Ubuntu/CentOS)</span>
+        <span class="stag hot">LAN/WAN Troubleshooting</span>
+        <span class="stag mid">Cisco Routing & Switching Concepts</span>
+        <span class="stag mid">AWS EC2 / VPC / IAM</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Documentation & SOPs</h3>
+      <div class="stags">
+        <span class="stag gold">SOP Creation for New Issues</span>
+        <span class="stag hot">Incident Reports & RCA Docs</span>
+        <span class="stag hot">System Architecture Notes</span>
+        <span class="stag hot">Audit-Ready Technical Handovers</span>
+        <span class="stag hot">Compliance Documentation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data & Automation Edge</h3>
+      <div class="stags">
+        <span class="stag gold">Python Automation (pandas, pipelines)</span>
+        <span class="stag hot">SQL Analytics (MySQL, MSSQL, PostgreSQL)</span>
+        <span class="stag hot">Advanced Excel (Pivot, VLOOKUP, Trends)</span>
+        <span class="stag hot">KPI Dashboard Development</span>
+        <span class="stag mid">API Integration & Debugging</span>
+        <span class="stag mid">Statistical Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="programmes" style="background: var(--bg);">
+  <div class="section-label">Global Selection · Analytical Excellence</div>
+  <div class="section-title">Programmes &<br>Achievements</div>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <span class="prog-org">McKinsey & Company</span>
+      <h3>Forward Programme 2025</h3>
+      <p>Selected globally on analytical capability — McKinsey's competitive programme for rigorous structured problem-solving, decision frameworks, and continuous improvement thinking. The process discipline and analytical precision this selects for are directly applicable to Wipro's enterprise service delivery environment: identifying root causes systematically, designing better processes, and communicating findings clearly to senior stakeholders.</p>
+      <span class="prog-badge">Global Competitive Selection 2025</span>
+    </div>
+    <div class="prog-card">
+      <span class="prog-org">University of Oxford</span>
+      <h3>OxML Summer School 2025</h3>
+      <p>Accepted to Oxford's competitive Machine Learning Summer School from worldwide applicants — Advanced Data Methods and Generative AI. The quantitative analytical discipline and technical rigour required to participate at this level directly underpins the data analysis, trend identification, and performance reporting capabilities that distinguish an exceptional L2 engineer from a standard helpdesk operative.</p>
+      <span class="prog-badge">Oxford Selection 2025</span>
+    </div>
+    <div class="prog-card">
+      <span class="prog-org">Harvard University</span>
+      <h3>HPAIR Delegate 2025</h3>
+      <p>Selected as Harvard Project for Asian and International Relations delegate from thousands of global applicants. Focused on analytical leadership and cross-cultural communication — directly relevant to Wipro's global operating model and to the multi-stakeholder, enterprise-facing work the System Engineer L2 role involves. Wipro serves clients across 65 countries; that collaborative, international mindset is how I operate every day.</p>
+      <span class="prog-badge">Harvard Selection 2025</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--card); padding-top: 0; padding-bottom: 80px;">
+  <div class="section-label">Academic Foundation</div>
+  <div class="section-title">Education &<br>Certification</div>
+  <div style="padding-left: 28px; border-left: 2px solid var(--rule); margin-bottom: 36px;">
+    <div style="font-family:'DM Mono',monospace; font-size:0.62rem; color:var(--wipro); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">2021 – 2025</div>
+    <div style="font-size:1.1rem; font-weight:700; margin-bottom:4px;">B.Tech, Computer Science & Engineering · IIIT Kottayam</div>
+    <div style="font-family:'DM Mono',monospace; font-size:0.65rem; color:var(--muted); letter-spacing:0.06em; line-height:1.9;">
+      Networking & Protocols &nbsp;·&nbsp; System Administration &nbsp;·&nbsp; Database Systems &nbsp;·&nbsp; Software Engineering &nbsp;·&nbsp; Cybersecurity &nbsp;·&nbsp; Statistical Analysis &nbsp;·&nbsp; Embedded Systems &nbsp;·&nbsp; Cloud Computing &nbsp;·&nbsp; AI Fundamentals
+    </div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--dark); max-width:700px;">
+    <div style="background:var(--bg); padding:18px 20px;">
+      <div style="font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--wipro); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Amazon Web Services</div>
+      <div style="font-size:0.95rem; font-weight:700; margin-bottom:4px;">AWS Certified Cloud Practitioner</div>
+      <div style="font-size:0.78rem; color:var(--muted);">Cloud infrastructure, EC2/VPC/IAM, networking, data services</div>
+    </div>
+    <div style="background:var(--bg); padding:18px 20px;">
+      <div style="font-family:'DM Mono',monospace; font-size:0.58rem; color:var(--wipro); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Meta</div>
+      <div style="font-size:0.95rem; font-weight:700; margin-bottom:4px;">Meta Developer Certification</div>
+      <div style="font-size:0.78rem; color:var(--muted);">Professional-grade software engineering and development standards</div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div>
+    <h2>Every<br><span>Requirement.</span><br>Delivered Daily.</h2>
+    <p>Dubai-based · UAE Residency Visa · UAE Driving License · Available immediately for all Wipro Dubai and UAE site locations. The System Engineer L2 role at Wipro is not an aspiration — the Windows troubleshooting, Outlook/Teams/VPN/Citrix support, JIRA ticket management, SOP creation, and customer communication it requires is the work I have been delivering for government and enterprise clients across the UAE and Saudi Arabia for 2+ years. The company is Wipro. The excitement is genuine.</p>
+  </div>
+  <div class="c-links">
+    <a class="c-link" href="mailto:georgevjr03@gmail.com">
+      <div><span class="c-label">Email</span><span class="c-val">georgevjr03@gmail.com</span></div>
+    </a>
+    <a class="c-link" href="tel:+971509382514">
+      <div><span class="c-label">Phone · WhatsApp</span><span class="c-val">+971 50 938 2514</span></div>
+    </a>
+    <a class="c-link" href="https://georgevjr03.github.io/ADNOC/" target="_blank">
+      <div><span class="c-label">Portfolio Website</span><span class="c-val">georgevjr03.github.io/ADNOC</span></div>
+    </a>
+    <a class="c-link" href="#">
+      <div><span class="c-label">Location & Availability</span><span class="c-val">Dubai, UAE · Residency Visa · UAE Driving License · Immediate Start</span></div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <p>George Varughese &nbsp;·&nbsp; <span>System Engineer L2 · Wipro Limited, Dubai</span> &nbsp;·&nbsp; UAE &nbsp;·&nbsp; June 2026</p>
+  <p>+971 50 938 2514 &nbsp;·&nbsp; georgevjr03@gmail.com</p>
+</footer>
+
+</body>
+</html>
